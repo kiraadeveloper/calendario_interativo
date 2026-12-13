@@ -1,0 +1,148 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #1b1c1f;
+  color: #e3e3e3;
+  font-family: Roboto, system-ui, sans-serif;
+}
+
+/* barra lateral à esquerda, topo e grade à direita */
+.calendario {
+  display: grid;
+  grid-template-columns: 280px auto auto auto 1fr;
+  grid-template-rows: 80px auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 100vh;
+}
+.topo { display: contents; }
+#hoje    { grid-area: 1 / 2; }
+#anterior { grid-area: 1 / 3; }
+#proximo { grid-area: 1 / 4; }
+h1       { grid-area: 1 / 5; font-size: 1.7rem; font-weight: 400; }
+
+button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+button:focus-visible, input:focus-visible { outline: 2px solid #4c8df6; }
+
+#hoje { border: 1px solid #444746; border-radius: 10px; padding: 12px 28px; }
+#anterior, #proximo { width: 40px; height: 40px; border-radius: 50%; font-size: 1.8rem; line-height: 1; }
+#hoje:hover, #anterior:hover, #proximo:hover { background: #2d2f33; }
+
+.semana, .dias {
+  grid-column: 2 / -1;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-left: 1px solid #37393d;
+}
+.semana { grid-row: 2; border-top: 1px solid #37393d; }
+.semana span {
+  padding: 16px 0;
+  text-align: center;
+  color: #c4c7c5;
+  border-right: 1px solid #37393d;
+  border-bottom: 1px solid #37393d;
+}
+.dias { grid-row: 3; grid-auto-rows: minmax(100px, 1fr); }
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px 4px;
+  text-align: left;
+  overflow: hidden;
+  border-right: 1px solid #37393d;
+  border-bottom: 1px solid #37393d;
+}
+.dia:hover { background: #222327; }
+.dia.selecionado { background: #24272e; }
+
+.num {
+  align-self: flex-start;
+  min-width: 34px;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+  border-radius: 17px;
+}
+.dia.fora .num { color: #8e918f; }
+.dia.hoje .num { background: #4c8df6; color: #111; font-weight: 500; }
+
+.evento {
+  flex-shrink: 0;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: #13315c;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.evento::before { content: "●"; color: var(--cor); margin-right: 6px; }
+
+.pessoal  { --cor: #4c8df6; }
+.estudos  { --cor: #5bb974; }
+.trabalho { --cor: #f29900; }
+.lazer    { --cor: #a970ff; }
+.feriado  { --cor: #2bbfa4; }
+.evento { background: color-mix(in srgb, var(--cor) 28%, #1b1c1f); }
+li { border-left: 3px solid var(--cor); padding-left: 8px !important; }
+li span { flex: 1; }
+
+select {
+  background: #1b1c1f;
+  color: inherit;
+  border: 1px solid #444746;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+fieldset { border: 0; margin-top: 24px; display: grid; gap: 10px; }
+legend { font-weight: 500; margin-bottom: 12px; }
+label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+label input { width: 18px; height: 18px; accent-color: var(--cor); }
+
+.anotacoes { grid-area: 1 / 1 / -1 / 2; align-self: start; padding: 96px 20px 20px; }
+h2 { font-size: 1rem; font-weight: 500; margin-bottom: 12px; }
+form { display: grid; gap: 8px; }
+input {
+  min-width: 0;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #444746;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+}
+form button { background: #2d2f33; border-radius: 14px; padding: 12px; }
+form button:hover { background: #37393d; }
+ul { list-style: none; margin-top: 12px; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; overflow-wrap: anywhere; }
+li button { padding: 2px 10px; }
+
+/* celular */
+@media (max-width: 700px) {
+  .calendario {
+    grid-template-columns: auto auto auto 1fr;
+    grid-template-rows: 64px auto auto auto;
+    column-gap: 4px;
+    align-content: start;
+  }
+  #hoje { grid-area: 1 / 1; padding: 8px 12px; }
+  #anterior { grid-area: 1 / 2; }
+  #proximo { grid-area: 1 / 3; }
+  h1 { grid-area: 1 / 4; font-size: 1.05rem; }
+  .semana, .dias { grid-column: 1 / -1; }
+  .dias { grid-auto-rows: minmax(70px, auto); }
+  .evento { padding: 3px 4px; font-size: 0.65rem; }
+  .evento::before { display: none; }
+  .anotacoes { grid-area: 4 / 1 / 5 / -1; padding: 16px; }
+}

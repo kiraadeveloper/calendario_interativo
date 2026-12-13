@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendário</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calendario">
+    <header class="topo">
+      <button type="button" id="anterior" aria-label="Mês anterior">&lsaquo;</button>
+      <h1 id="titulo" aria-live="polite"></h1>
+      <button type="button" id="proximo" aria-label="Próximo mês">&rsaquo;</button>
+    </header>
+    <button type="button" id="hoje">Hoje</button>
+
+    <div class="semana">
+      <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span>
+      <span>Qui</span><span>Sex</span><span>Sáb</span>
+    </div>
+    <div class="dias" id="dias"></div>
+
+    <section class="anotacoes">
+      <h2 id="data-selecionada"></h2>
+      <form id="form">
+        <input type="text" id="texto" placeholder="Nova anotação" maxlength="80" required>
+        <select id="categoria" aria-label="Categoria">
+          <option value="pessoal">Pessoal</option>
+          <option value="estudos">Estudos</option>
+          <option value="trabalho">Trabalho</option>
+          <option value="lazer">Lazer</option>
+        </select>
+        <button type="submit" id="salvar">Adicionar</button>
+      </form>
+      <ul id="lista"></ul>
+      <fieldset id="filtros">
+        <legend>Meus calendários</legend>
+        <label class="pessoal"><input type="checkbox" value="pessoal" checked> Pessoal</label>
+        <label class="estudos"><input type="checkbox" value="estudos" checked> Estudos</label>
+        <label class="trabalho"><input type="checkbox" value="trabalho" checked> Trabalho</label>
+        <label class="lazer"><input type="checkbox" value="lazer" checked> Lazer</label>
+        <label class="feriado"><input type="checkbox" value="feriado" checked> Feriados no Brasil</label>
+      </fieldset>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
