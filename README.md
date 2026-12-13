@@ -2,6 +2,8 @@
 
 Calendário mensal em HTML, CSS e JavaScript puro, com tema escuro.
 
+![Tela do calendário com anotações de exemplo](tela.png)
+
 ## Funcionalidades
 
 - Navegação entre os meses e botão "Hoje"
