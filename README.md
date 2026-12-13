@@ -2,6 +2,8 @@
 
 Calendário mensal em HTML, CSS e JavaScript puro, com tema escuro.
 
+**[Abrir o calendário](https://kiraadeveloper.github.io/calendario_interativo/)**
+
 ![Tela do calendário com anotações de exemplo](tela.png)
 
 ## Funcionalidades
